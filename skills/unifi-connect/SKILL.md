@@ -388,6 +388,11 @@ moved the controller database to PostgreSQL. With an API key:
 **2026-11-27, Network 11.1.58:** reads reconfirmed with an API key: `stat/sysinfo`,
 `stat/health`, `rest/user`, `system-log/all` and the three alert categories.
 
+**2026-12-03, UniFi OS 6.0.19 / Network 11.1.61:** reads reconfirmed with an API key:
+`stat/sysinfo`, `stat/health`, `stat/device`, `rest/user`, `system-log/all` and the
+three alert categories. `GET rest/device` still 404s, and an unknown site name
+answers 401 `api.err.NoSiteContext`.
+
 Ubiquiti moves endpoints between versions with no deprecation notice: `stat/event`
 died, `/api/users` died, the whole firewall model changed, and the HTTP/2 behavior
 shifted inside a point release. Treat this map as a strong prior, not gospel.
