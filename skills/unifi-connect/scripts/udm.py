@@ -116,7 +116,9 @@ def req(method: str, url: str, body=None, write=None):
     except urllib.error.HTTPError as e:
         sys.exit(f"HTTP {e.code} {method} {url}\n{e.read().decode()[:2000]}")
     except (urllib.error.URLError, OSError) as e:
-        sys.exit(f"no answer from the gateway for {method} {url}: {e}")
+        note = (" The write may already have been applied: read the object back before retrying."
+                if write else "")
+        sys.exit(f"no answer from the gateway for {method} {url}: {e}.{note}")
     if not raw:
         if method.upper() == "GET":
             # a read that returns nothing is not an empty list: don't let it look like one
@@ -303,6 +305,8 @@ KNOWN_OPTIONS = ("--json", "--dry-run", "--all", "--pages", "--new")
 
 def main():
     global DRY_RUN
+    if any(x in ("-h", "--help") for x in sys.argv[1:]):
+        sys.argv = sys.argv[:1]   # print the command list below and exit 0
     for x in sys.argv[1:]:
         if x.startswith("-") and x not in KNOWN_OPTIONS and not _is_number(x):
             sys.exit(f"unknown option {x!r}: nothing was sent (options: {', '.join(KNOWN_OPTIONS)})")
